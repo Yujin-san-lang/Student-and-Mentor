@@ -7,7 +7,7 @@ class Student:
         self.courses_in_progress = []
         self.grades = {}
     
-    def rate_lecturer(self, lecturer, course, grade):
+    def rate_lecture(self, lecturer, course, grade):
         if not 1 <= grade <= 10:
             return 'Ошибка: оценка должна быть от 1 до 10'
         elif not isinstance(lecturer, Lecturer):
@@ -81,22 +81,10 @@ class Mentor:
     def __str__(self):
         return f"Имя: {self.name}\nФамилия: {self.surname}"
         
-    def rate_hw(self, student, course, grade):
-        if isinstance(student, Student) and course in self.courses_attached and course in student.courses_in_progress:
-            if course in student.grades:
-                student.grades[course] += [grade]
-            else:
-                student.grades[course] = [grade]
-        else:
-            return 'Ошибка'
-        
 class Lecturer(Mentor):
     def __init__(self, name, surname):
         super().__init__(name, surname)
         self.grades = {}
-
-    def rate_hw(self, student, course, grade):
-        return 'Ошибка: лектор не может выставлять оценки за домашние задания'
     
     def get_average_grade(self):
         if not self.grades:
@@ -239,14 +227,11 @@ print(reviewer1.rate_hw(student1, 'Python', 9))
 print(reviewer1.rate_hw(student2, 'Python', 8))
 print(reviewer1.rate_hw(student1, 'Git', 9))
 
-print("\n--- Lecturer.rate_hw() ---")
-print(lecturer1.rate_hw(student1, 'Python', 10))
-
 print("\n--- Student.rate_lecturer() ---")
-print(student1.rate_lecturer(lecturer1, 'Python', 9))
-print(student1.rate_lecturer(lecturer1, 'Git', 10))
-print(student2.rate_lecturer(lecturer2, 'Python', 8))
-print(student2.rate_lecturer(lecturer2, 'Java', 9))
+print(student1.rate_lecture(lecturer1, 'Python', 9))
+print(student1.rate_lecture(lecturer1, 'Git', 10))
+print(student2.rate_lecture(lecturer2, 'Python', 8))
+print(student2.rate_lecture(lecturer2, 'Java', 9))
 
 print("\n--- Student.get_average_grade() ---")
 print(f"Средняя оценка {student1.name}: {student1.get_average_grade()}")
@@ -272,12 +257,12 @@ print(reviewer1)
 best_student = Student('Ruoy', 'Eman', 'your_gender')
 best_student.courses_in_progress += ['Python']
  
-cool_mentor = Mentor('Some', 'Buddy')
-cool_mentor.courses_attached += ['Python']
- 
-cool_mentor.rate_hw(best_student, 'Python', 10)
-cool_mentor.rate_hw(best_student, 'Python', 10)
-cool_mentor.rate_hw(best_student, 'Python', 10)
+cool_reviewer = Reviewer('Some', 'Buddy')
+cool_reviewer.courses_attached += ['Python']
+
+cool_reviewer.rate_hw(best_student, 'Python', 10)
+cool_reviewer.rate_hw(best_student, 'Python', 10)
+cool_reviewer.rate_hw(best_student, 'Python', 10)
 
 some_student = Student('Ruoy', 'Eman', 'your_gender')
 some_student.courses_in_progress += ['Python', 'Git']
@@ -308,10 +293,10 @@ student.courses_in_progress += ['Python', 'Java']
 lecturer.courses_attached += ['Python', 'C++']
 reviewer.courses_attached += ['Python', 'C++']
  
-print(student.rate_lecturer(lecturer, 'Python', 7))   
-print(student.rate_lecturer(lecturer, 'Java', 8))     
-print(student.rate_lecturer(lecturer, 'С++', 8))      
-print(student.rate_lecturer(reviewer, 'Python', 6))  
+print(student.rate_lecture(lecturer, 'Python', 7))   
+print(student.rate_lecture(lecturer, 'Java', 8))     
+print(student.rate_lecture(lecturer, 'С++', 8))      
+print(student.rate_lecture(reviewer, 'Python', 6))  
 
 print(lecturer.grades)  
 
